@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>손글씨 폰트 만들기 무료 · 사진 한 장으로 내 글씨 한글 TTF | 손글씨 공방</title>
+<meta name="description" content="자음·모음 24개만 화면에 쓰거나 종이에 써서 사진 찍으면 내 손글씨로 한글 2,350자~11,172자 TTF 폰트를 무료로 만들어요. 회원가입·설치 없이 브라우저에서 바로, 서버로 아무것도 보내지 않아요. 오픈소스(MIT).">
+<meta name="keywords" content="손글씨 폰트 만들기, 내 글씨 폰트, 한글 폰트 만들기, 손글씨 폰트 무료, 나만의 폰트, TTF 만들기, 한글 손글씨, 폰트 제작">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://johunsang.github.io/hangul-handfont/">
+<meta name="theme-color" content="#2b47d6">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="손글씨 공방">
+<meta property="og:title" content="손글씨 공방 · 내 글씨로 한글 폰트 무료로 만들기">
+<meta property="og:description" content="자모 24개만 그리면 한글 11,172자 손글씨 폰트(.ttf)가 완성돼요. 브라우저에서 바로, 무료·오픈소스.">
+<meta property="og:url" content="https://johunsang.github.io/hangul-handfont/">
+<meta property="og:image" content="https://johunsang.github.io/hangul-handfont/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="손글씨 공방으로 만든 한글 손글씨 폰트 예시">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="손글씨 공방 · 내 글씨로 한글 폰트 무료로 만들기">
+<meta name="twitter:description" content="자모 24개만 그리면 한글 손글씨 폰트(.ttf) 완성. 무료·오픈소스.">
+<meta name="twitter:image" content="https://johunsang.github.io/hangul-handfont/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://johunsang.github.io/hangul-handfont/#app",
+      "name": "손글씨 공방",
+      "alternateName": ["hangul-handfont", "한글 손글씨 폰트 만들기"],
+      "url": "https://johunsang.github.io/hangul-handfont/",
+      "description": "기본 자음 14개와 모음 10개, 모두 24개 자모만 손으로 그리면 한글 2,350자 또는 11,172자 전체가 들어간 TrueType(.ttf) 손글씨 폰트를 브라우저 안에서 만들어 주는 무료 오픈소스 웹앱.",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "웹 브라우저(Windows, macOS, Android, iOS)",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "license": "https://opensource.org/licenses/MIT",
+      "featureList": [
+        "자모 24개만 그리면 한글 11,172자 자동 조합",
+        "굵기·기울기·삐뚤빼뚤 조절",
+        "TrueType .ttf 파일 내려받기",
+        "종이에 쓴 손글씨 사진으로 폰트 만들기(원근 자동 보정)",
+        "손떨림 보정",
+        "숫자·영문·문장부호 선택 추가",
+        "그림은 서버로 보내지 않고 브라우저에만 저장"
+      ],
+      "sameAs": ["https://github.com/johunsang/hangul-handfont"]
+    },
+    {
+      "@type": "HowTo",
+      "name": "내 손글씨로 한글 폰트 만드는 법",
+      "totalTime": "PT10M",
+      "tool": [{ "@type": "HowToTool", "name": "웹 브라우저(마우스, 손가락 또는 펜)" }],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "자모 24개 쓰기", "text": "기본 자음 14개(ㄱ~ㅎ)와 모음 10개(ㅏ~ㅣ)를 화면 칸에 그리거나, 종이 양식에 펜으로 써서 사진을 올립니다." },
+        { "@type": "HowToStep", "position": 2, "name": "미리보기로 다듬기", "text": "미리보기 문장을 보며 굵기, 기울기, 삐뚤빼뚤 정도를 조절합니다." },
+        { "@type": "HowToStep", "position": 3, "name": ".ttf 내려받아 설치", "text": "폰트 만들기를 누르고 .ttf 파일을 내려받아 더블클릭해 설치합니다." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "정말 실제 손글씨 사진으로 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 웹에서 찾은 실제 칠판 손글씨 사진 한 장으로 자모 29개를 모두 읽어 2,403자 폰트를 만들었고, 사진 속 글자와의 모양 겹침(IoU)이 맑은 고딕의 2배(0.248 대 0.123)였습니다." } },
+        { "@type": "Question", "name": "손글씨 폰트를 무료로 만들 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 손글씨 공방은 무료 오픈소스(MIT) 웹앱이라 회원가입이나 결제 없이 브라우저에서 바로 내 손글씨 폰트를 만들 수 있습니다." } },
+        { "@type": "Question", "name": "종이에 쓴 진짜 손글씨로도 만들 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 종이 양식을 받아 칸에 펜으로 쓰고 사진을 올린 뒤 네 귀퉁이만 맞추면, 펜 질감이 살아 있는 손글씨 그대로 폰트가 됩니다. 사진도 서버로 보내지 않고 브라우저 안에서만 처리합니다." } },
+        { "@type": "Question", "name": "몇 글자를 그려야 한글 폰트가 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "기본 자음 14개와 기본 모음 10개, 모두 24개만 그리면 됩니다. 쌍자음·겹받침·겹모음은 그린 자모를 붙여 자동으로 만들고, 한글 2,350자 또는 11,172자 전체를 조합합니다." } },
+        { "@type": "Question", "name": "내가 그린 글씨가 서버로 올라가나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 폰트는 브라우저 안에서 만들어지고, 그림은 내 기기의 브라우저 저장소에만 남습니다. 어디로도 전송하지 않습니다." } },
+        { "@type": "Question", "name": "만든 폰트는 어디에 써도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "만든 폰트는 글씨를 그린 사람의 것입니다. 손글씨 공방은 만든 폰트에 대해 아무 권리도 주장하지 않으므로 문서, 영상 자막, 디자인 등 원하는 곳에 쓸 수 있습니다." } },
+        { "@type": "Question", "name": "어떤 파일 형식으로 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "윈도우, 맥, 리눅스에서 바로 설치할 수 있는 TrueType 폰트(.ttf) 파일로 받습니다. 자주 쓰는 한글 2,350자판은 약 300KB, 11,172자 전체판은 약 600KB 안팎입니다." } },
+        { "@type": "Question", "name": "휴대폰이나 태블릿에서도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 손가락이나 펜으로 그릴 수 있고, 애플 펜슬 같은 필압 펜은 누르는 힘에 따라 획 굵기가 달라집니다." } },
+        { "@type": "Question", "name": "윈도우에서 폰트는 어떻게 설치하나요?", "acceptedAnswer": { "@type": "Answer", "text": "내려받은 .ttf 파일을 더블클릭한 뒤 '설치'를 누르면 됩니다. 맥은 더블클릭 후 '서체 설치'를 누릅니다." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <p class="brand-name">손글씨 공방</p>
+      <h1>손글씨 사진 한 장으로 한글 폰트 만들기</h1>
+      <p class="lede">종이에 자음 14개·모음 10개를 펜으로 써서 <strong>사진 한 장</strong>만 올리면, 내 손글씨 그대로 한글 11,172자 폰트(.ttf)가 완성돼요. 화면에 직접 그려도 되고, 회원가입도 설치도 없어요.</p>
+    </div>
+    <nav class="ways" aria-label="만드는 방법">
+      <a class="way" href="#photo"><b>종이에 쓰고 사진</b><span>진짜 펜 글씨 그대로</span></a>
+      <a class="way" href="#app"><b>화면에 쓰기</b><span>마우스·손가락·펜</span></a>
+      <a class="gh" href="https://github.com/johunsang/hangul-handfont" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="banner" id="sampleBanner" hidden>
+    <span>지금 칸에 있는 회색 글씨는 <b>예시</b>예요. 그 위에 그리면 바로 내 글씨로 바뀌어요.</span>
+    <button type="button" id="startMine" class="btn">예시 지우고 처음부터</button>
+  </div>
+
+  <section class="panel photo-panel" id="photo" aria-labelledby="photoTitle">
+    <div class="panel-head">
+      <span class="step" aria-hidden="true">1</span>
+      <h2 id="photoTitle">종이에 쓴 손글씨 사진 올리기</h2>
+      <span class="tag">추천</span>
+    </div>
+    <ol class="photo-steps">
+      <li><b>양식 받기</b> 아래 단추로 종이 양식(A4)을 받아 인쇄해요. 인쇄가 어려우면 화면에 띄운 양식을 보고 종이에 그대로 그려도 돼요.</li>
+      <li><b>칸에 쓰기</b> 진한 펜으로 칸마다 한 글자씩 크게 써요. 칸 선에 닿지 않게.</li>
+      <li><b>사진 올리기</b> 굵은 테두리의 검은 네모 네 개가 다 보이게 위에서 찍어 올려요.</li>
+      <li><b>귀퉁이 맞추기</b> 동그라미 네 개를 검은 네모 가운데로 끌어요. 파란 칸이 글자 칸과 겹치면 성공.</li>
+      <li><b>양식이 없어도 돼요</b> 칠판·공책·메모처럼 이미 써 둔 손글씨 사진이면 ‘아무 손글씨 사진’을 골라 글자마다 상자를 그려요.</li>
+    </ol>
+    <div class="photo-actions">
+      <button type="button" class="btn" id="templateBtn">종이 양식 받기 (PNG)</button>
+      <label class="btn primary" for="photoInput">손글씨 사진 올리기</label>
+      <input type="file" id="photoInput" accept="image/*" hidden>
+    </div>
+    <div class="photo-work" id="photoWork" hidden>
+      <div class="photo-stage"><canvas id="photoCanvas" aria-label="올린 사진과 귀퉁이 손잡이" role="img"></canvas></div>
+      <div class="photo-side">
+        <fieldset class="range" id="photoMode">
+          <legend>어떤 사진인가요?</legend>
+          <label><input type="radio" name="pmode" id="pmodeTpl" value="tpl" checked> 종이 양식에 쓴 사진 <small>귀퉁이만 맞추면 24칸 자동</small></label>
+          <label><input type="radio" name="pmode" id="pmodeBox" value="box"> 아무 손글씨 사진 <small>칠판·공책 등, 글자마다 상자를 그려요</small></label>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="dropRed"> 빨간 펜 표시(번호·밑줄) 빼기</label>
+        <div class="box-tools" id="boxTools" hidden>
+          <label for="boxKey">지금 고를 글자</label>
+          <select id="boxKey"></select>
+          <p class="note">사진에서 이 글자를 끌어서 상자로 감싸요. ‘아’에서 ㅏ만 감싸도 돼요. 다 고르면 다음 글자로 넘어가요.</p>
+        </div>
+        <p class="note" id="photoNote">동그라미를 끌어 검은 네모 가운데에 맞춰요.</p>
+        <button type="button" class="btn primary big" id="photoApply">칸 글씨 가져오기</button>
+        <div class="cell-sheet" id="cellSheet"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout" id="app">
+    <section class="panel pad-panel" aria-labelledby="padTitle">
+      <div class="panel-head">
+        <h2 id="padTitle">화면에 그리기 · 고치기</h2>
+        <span class="now" id="padLabel" aria-live="polite">ㄱ</span>
+      </div>
+      <p class="hint" id="padHint">칸을 가득 채우게 크게 그려요. 크기는 알아서 맞춰져요.</p>
+      <div class="pad-wrap">
+        <canvas id="pad" aria-label="글자를 그리는 칸" role="img"></canvas>
+      </div>
+      <div class="pad-tools">
+        <button type="button" class="btn" id="prevBtn" title="이전 글자 (←)">← 이전</button>
+        <button type="button" class="btn" id="undoBtn" title="마지막 획 지우기 (Ctrl+Z)">되돌리기</button>
+        <button type="button" class="btn" id="clearBtn">지우기</button>
+        <button type="button" class="btn primary" id="nextBtn" title="다음 글자 (→)">다음 →</button>
+      </div>
+    </section>
+
+    <section class="panel letters-panel" aria-labelledby="lettersTitle">
+      <div class="panel-head">
+        <h2 id="lettersTitle">글자 고르기</h2>
+      </div>
+      <div class="meter" aria-live="polite">
+        <div class="meter-bar"><span id="meterFill"></span></div>
+        <p id="meterText">필수 24자 중 0자</p>
+      </div>
+      <div id="groups"></div>
+    </section>
+
+    <section class="panel result-panel" aria-labelledby="previewTitle">
+      <div class="panel-head">
+        <span class="step" aria-hidden="true">2</span>
+        <h2 id="previewTitle">미리보기</h2>
+      </div>
+      <label class="sr-only" for="previewText">미리보기 문장</label>
+      <textarea id="previewText" rows="4" spellcheck="false"></textarea>
+      <p class="note" id="previewNote">아무 문장이나 적어 보세요.</p>
+
+      <div class="sliders">
+        <label for="pen">굵기 <output id="penOut">58</output></label>
+        <input type="range" id="pen" min="30" max="110" step="1">
+        <label for="slant">기울기 <output id="slantOut">0°</output></label>
+        <input type="range" id="slant" min="-12" max="15" step="1">
+        <label for="smooth">손떨림 보정 <output id="smoothOut">60</output></label>
+        <input type="range" id="smooth" min="0" max="100" step="1">
+        <label for="spacing">자간 좁히기 <output id="spacingOut">40</output></label>
+        <input type="range" id="spacing" min="0" max="100" step="1">
+        <label for="wobble">삐뚤빼뚤 <output id="wobbleOut">20</output></label>
+        <input type="range" id="wobble" min="0" max="100" step="1">
+      </div>
+
+      <div class="panel-head">
+        <span class="step" aria-hidden="true">3</span>
+        <h2>폰트 만들기</h2>
+      </div>
+      <label class="field" for="fontName">폰트 이름
+        <input type="text" id="fontName" maxlength="40" autocomplete="off">
+      </label>
+      <fieldset class="range">
+        <legend>글자 범위</legend>
+        <label><input type="radio" name="range" id="rangeKs" value="ks"> 자주 쓰는 2,350자 <small>빠르고 가벼움</small></label>
+        <label><input type="radio" name="range" id="rangeAll" value="all"> 한글 전부 11,172자 <small>뷁·똠 같은 글자까지</small></label>
+      </fieldset>
+      <button type="button" class="btn primary big" id="buildBtn">폰트 만들기 (.ttf)</button>
+      <div class="progress" id="buildProgress" hidden><span id="buildFill"></span></div>
+      <div class="done" id="buildResult" hidden>
+        <a class="btn primary big" id="downloadLink" href="#">내려받기</a>
+        <p id="buildInfo"></p>
+        <details>
+          <summary>설치하는 법</summary>
+          <ul>
+            <li><b>윈도우</b> 내려받은 .ttf 더블클릭 → <b>설치</b></li>
+            <li><b>맥</b> 더블클릭 → <b>서체 설치</b></li>
+            <li><b>휴대폰</b> 앱마다 달라요. 동영상·디자인 앱은 보통 ‘글꼴 가져오기’로 넣어요.</li>
+          </ul>
+        </details>
+      </div>
+      <p class="note" id="buildNote"></p>
+
+      <div class="backup">
+        <button type="button" class="btn small" id="exportBtn">그림 백업 (.json)</button>
+        <label class="btn small" for="importInput">백업 불러오기</label>
+        <input type="file" id="importInput" accept=".json,application/json" hidden>
+        <button type="button" class="btn small" id="sampleBtn">예시 글씨 다시 보기</button>
+        <button type="button" class="btn small danger" id="resetBtn">모두 지우기</button>
+      </div>
+      <p class="privacy">그림은 이 브라우저에만 저장돼요. 서버로 보내지 않아요.</p>
+    </section>
+  </main>
+
+
+
+  <section class="proof" aria-labelledby="proofTitle">
+    <h2 id="proofTitle">실제 손글씨 사진으로 해 봤어요</h2>
+    <p>웹에서 찾은 한국어 수업 칠판 사진 한 장에서 자모 29개를 골라 폰트를 만들었어요. 위는 사진 그대로, 아래는 그 사진으로 만든 폰트로 친 글자예요. 칠판에 없던 문장도 그 선생님 글씨로 쳐져요.</p>
+    <figure>
+      <img src="docs/experiment/whiteboard-compare.png" width="1500" height="920" loading="lazy" alt="칠판 손글씨 사진과, 그 사진으로 만든 폰트로 친 같은 글자를 위아래로 비교한 그림">
+      <figcaption>사진 속 음절과의 모양 겹침(IoU) 0.248 — 맑은 고딕(0.123)의 2배. 칠판 사진: USAG-Humphreys, CC BY 2.0. <a href="https://github.com/johunsang/hangul-handfont/blob/main/docs/EXPERIMENT.md" rel="noopener">실험 보고서 전체 보기</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="about" aria-labelledby="howTitle">
+    <h2 id="howTitle">24개로 11,172자가 되는 원리</h2>
+    <div class="about-grid">
+      <p>한글 한 글자는 초성 19 × 중성 21 × 종성 28가지를 모아 쓴 것이에요. 그래서 기본 자모 24개만 있으면, 쌍자음(ㄲ)과 겹받침(ㄺ)은 자음 두 개를 붙이고 겹모음(ㅘ)은 모음 두 개를 붙여서 모든 글자를 짤 수 있어요.</p>
+      <p>같은 ㄱ이라도 <b>가</b>, <b>고</b>, <b>각</b>에서 차지하는 자리가 달라요. 손글씨 공방은 모음 모양(세로·가로·섞임)과 받침 유무에 따라 칸을 나누고, 칸마다 획을 다시 그려서 굵기가 고르게 유지되게 해요.</p>
+      <p>그린 획은 픽셀로 칠한 뒤 윤곽선을 따서 매끈한 곡선으로 바꾸고, 브라우저 안에서 바로 TrueType 파일로 묶어요. 라이브러리도 서버도 쓰지 않아요.</p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <details><summary>정말 실제 손글씨 사진으로 되나요?</summary><p>네. 웹에서 찾은 실제 칠판 손글씨 사진 한 장으로 자모 29개를 모두 읽어 2,403자 폰트를 만들었어요. 사진 속 글자와의 모양 겹침이 맑은 고딕보다 2배 높았어요. 과정과 숫자는 GitHub의 실험 보고서에 있어요.</p></details>
+    <details open><summary>손글씨 폰트를 무료로 만들 수 있나요?</summary><p>네. 손글씨 공방은 무료 오픈소스(MIT) 웹앱이라 회원가입이나 결제 없이 브라우저에서 바로 내 손글씨 폰트를 만들 수 있어요.</p></details>
+    <details><summary>종이에 쓴 진짜 손글씨로도 만들 수 있나요?</summary><p>네. 종이 양식을 받아 칸에 펜으로 쓰고 사진을 올린 뒤 네 귀퉁이만 맞추면, 펜 질감이 살아 있는 손글씨 그대로 폰트가 돼요. 사진도 서버로 보내지 않고 브라우저 안에서만 처리해요.</p></details>
+    <details><summary>몇 글자를 그려야 한글 폰트가 되나요?</summary><p>기본 자음 14개와 기본 모음 10개, 모두 24개만 그리면 돼요. 쌍자음·겹받침·겹모음은 그린 자모를 붙여 자동으로 만들고, 한글 2,350자 또는 11,172자 전체를 조합해요.</p></details>
+    <details><summary>내가 그린 글씨가 서버로 올라가나요?</summary><p>아니요. 폰트는 브라우저 안에서 만들어지고, 그림은 내 기기의 브라우저 저장소에만 남아요. 다른 기기로 옮기려면 ‘그림 백업’ 파일을 쓰세요.</p></details>
+    <details><summary>만든 폰트는 어디에 써도 되나요?</summary><p>만든 폰트는 글씨를 그린 사람의 것이에요. 손글씨 공방은 만든 폰트에 아무 권리도 주장하지 않으니 문서, 영상 자막, 디자인 등 원하는 곳에 쓰세요.</p></details>
+    <details><summary>어떤 파일 형식으로 받나요?</summary><p>윈도우, 맥, 리눅스에서 바로 설치하는 TrueType(.ttf) 파일이에요. 자주 쓰는 2,350자판은 300KB 안팎, 11,172자 전체판은 600KB 안팎이에요.</p></details>
+    <details><summary>휴대폰이나 태블릿에서도 되나요?</summary><p>네. 손가락이나 펜으로 그릴 수 있고, 애플 펜슬 같은 필압 펜은 누르는 힘에 따라 획 굵기가 달라져요.</p></details>
+    <details><summary>윈도우에서 폰트는 어떻게 설치하나요?</summary><p>내려받은 .ttf 파일을 더블클릭한 뒤 ‘설치’를 누르면 돼요. 맥은 더블클릭 후 ‘서체 설치’를 눌러요.</p></details>
+  </section>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>손글씨 공방 · <a href="https://github.com/johunsang/hangul-handfont" rel="noopener">소스 코드(MIT)</a> · 만든 폰트는 만든 사람 것이에요.</p>
+  </div>
+</footer>
+
+<script src="js/hangul.js"></script>
+<script src="js/trace.js"></script>
+<script src="js/ttf.js"></script>
+<script src="js/builder.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

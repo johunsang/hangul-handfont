@@ -1,0 +1,8 @@
+# 시험 산출물(다시 만들 수 있음)
+tests/out/
+# 실험 2 원본 글꼴(OFL, 각자 받기 — docs/EXPERIMENT.md 참고)
+tests/fixtures/fonts/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
