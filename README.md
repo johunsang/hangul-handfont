@@ -5,7 +5,13 @@
 
 👉 **바로 쓰기: <https://johunsang.github.io/hangul-handfont/>**
 
-![실제 칠판 손글씨 사진 → 같은 사람 글씨의 폰트](og.png)
+## 비포 · 애프터 — 실제 손글씨 사진 한 장으로
+
+<p align="center">
+  <img src="docs/experiment/whiteboard-compare.png" width="100%" alt="전: 칠판에 마커로 쓴 손글씨 사진 / 후: 그 사진으로 만든 폰트로 친 같은 글자와 칠판에 없던 문장">
+</p>
+
+**전**은 웹에서 찾은 한국어 수업 칠판 사진을 그대로 오린 것이고, **후**는 그 사진 한 장으로 만든 폰트로 친 글자예요. 마지막 두 줄은 칠판에 한 번도 쓰지 않은 문장이에요. (칠판 사진: USAG-Humphreys, CC BY 2.0)
 
 ## 세 가지 방법
 
@@ -19,11 +25,32 @@
 
 ## 실제 손글씨로 해 본 결과
 
-웹에서 찾은 한국어 수업 칠판 사진(CC BY 2.0) 한 장에서 자모 29개를 모두 읽어 2,403자 폰트를 만들었어요. 사진 속 음절과의 모양 겹침(IoU)이 **0.248로 맑은 고딕(0.123)의 2배**였어요.
+칠판 사진 한 장에서 자모 29개를 모두 읽어 2,403자 폰트를 만들었어요. 사진 속 음절과의 모양 겹침(IoU)이 **0.248로 맑은 고딕(0.123)의 2배**였어요.
 
-![칠판 전후](docs/experiment/whiteboard-compare.png)
+<p align="center">
+  <img src="docs/experiment/whiteboard-boxes.jpg" width="100%" alt="칠판 사진에서 글자마다 상자를 그려 고른 모습">
+</p>
 
-과정, 숫자, 실험하며 고친 10가지, 한계는 **[docs/EXPERIMENT.md](docs/EXPERIMENT.md)**에 있어요.
+사람 손글씨를 디지털화한 공개 글꼴 3종으로 종이 양식을 채워 찍은 사진(합성)도 돌려 봤어요. 귀퉁이 자동 추정만으로 셋 다 24칸을 다 읽었어요. 위는 원본 손글씨, 아래는 손글씨 공방이 자모 24개만으로 만든 폰트예요.
+
+<p align="center">
+  <img src="docs/experiment/gaegu-compare.png" width="100%" alt="Gaegu 원본 손글씨와 만든 폰트 비교">
+</p>
+<p align="center">
+  <img src="docs/experiment/hi-melody-compare.png" width="100%" alt="Hi Melody 원본 손글씨와 만든 폰트 비교">
+</p>
+<p align="center">
+  <img src="docs/experiment/nanum-pen-compare.png" width="100%" alt="나눔손글씨 펜 원본 손글씨와 만든 폰트 비교">
+</p>
+
+| 원본 | 읽은 칸 | IoU 손글씨 공방 | IoU 맑은 고딕 |
+|---|---:|---:|---:|
+| 칠판 사진(실제 촬영) | 29/29 | **0.248** | 0.123 |
+| Gaegu 양식 사진 | 24/24 | **0.318** | 0.215 |
+| Hi Melody 양식 사진 | 24/24 | **0.305** | 0.232 |
+| 나눔손글씨 펜 양식 사진 | 24/24 | **0.271** | 0.201 |
+
+과정, 실험하며 고친 10가지, 한계는 **[docs/EXPERIMENT.md](docs/EXPERIMENT.md)**에 있어요.
 
 ## 어떻게 동작하나
 

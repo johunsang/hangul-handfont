@@ -34,22 +34,25 @@ def run(cmd):
 
 
 def compare(name, label, orig_font, made_font):
-    size, pad, gap = 58, 40, 22
-    ui_b, ui = ImageFont.truetype(UI, 26), ImageFont.truetype(UI, 20)
+    size, pad, gap = 92, 40, 26
+    ui_b, ui = ImageFont.truetype(UI, 34), ImageFont.truetype(UI, 26)
     fo, fm = ImageFont.truetype(str(orig_font), size), ImageFont.truetype(str(made_font), size)
-    W = 1500
-    H = pad + 50 + 2 * (40 + len(LINES) * (size + gap)) + pad
+    W = 2000
+    H = pad + 60 + 2 * (48 + len(LINES) * (size + gap)) + pad
     img = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(img)
     d.text((pad, pad), f"원본 손글씨: {label}", font=ui_b, fill=(24, 32, 58))
-    y = pad + 50
+    y = pad + 60
     for title, font, color in [("전 · 원본 손글씨 글꼴로 쓴 문장", fo, (60, 60, 60)),
                                ("후 · 손글씨 공방이 사진 속 자모 24개만으로 만든 폰트", fm, (43, 71, 214))]:
         d.text((pad, y), title, font=ui, fill=(88, 96, 121))
-        y += 40
+        y += 48
         for line in LINES:
             d.text((pad, y), line, font=font, fill=color)
             y += size + gap
+    from PIL import ImageChops
+    bb = ImageChops.difference(img, Image.new("RGB", img.size, "white")).getbbox()
+    img = img.crop((0, 0, min(W, bb[2] + pad), min(H, bb[3] + pad)))  # 빈 여백 자르기
     path = DOC / f"{name}-compare.png"
     img.save(path)
     return path

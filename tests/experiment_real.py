@@ -54,6 +54,13 @@ def iou(a, b, grow=0):
     return (a & b).sum() / max(1, (a | b).sum())
 
 
+def trim(img, pad=40):
+    """오른쪽·아래 빈 여백을 잘라 README 에서 크게 보이게"""
+    from PIL import ImageChops
+    bb = ImageChops.difference(img, Image.new(img.mode, img.size, "white")).getbbox()
+    return img.crop((0, 0, min(img.width, bb[2] + pad), min(img.height, bb[3] + pad))) if bb else img
+
+
 def strip(photo, chars, rects, h=86):
     """사진에서 글자들을 오려 같은 높이로 나란히"""
     tiles = []
@@ -87,31 +94,31 @@ def main():
     # 2) 전·후 그림
     vowels = list(BOXES["syllables"].keys())               # 아 야 어 … 이
     cons = list("ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ")
-    fm = ImageFont.truetype(str(made), 74)
-    ui_b, ui = ImageFont.truetype(UI, 26), ImageFont.truetype(UI, 20)
+    fm = ImageFont.truetype(str(made), 104)
+    ui_b, ui = ImageFont.truetype(UI, 34), ImageFont.truetype(UI, 26)
     rows = [
-        ("전 · 칠판 사진 그대로 (선생님이 마커로 쓴 글자)", strip(photo, vowels, BOXES["syllables"])),
+        ("전 · 칠판 사진 그대로 (선생님이 마커로 쓴 글자)", strip(photo, vowels, BOXES["syllables"], 120)),
         ("후 · 손글씨 공방 폰트로 친 같은 글자 (ㅇ은 자음 줄, ㅏ·ㅑ…는 위 글자에서 오린 것)", " ".join(vowels)),
-        ("전 · 칠판 사진 그대로 (자음)", strip(photo, cons, BOXES["jamo"], 72)),
+        ("전 · 칠판 사진 그대로 (자음)", strip(photo, cons, BOXES["jamo"], 100)),
         ("후 · 폰트로 친 자음", " ".join(cons)),
         ("칠판에 없던 문장도 이 사람 글씨로", "다람쥐 헌 쳇바퀴에 타고파"),
         ("", "안녕하세요 반갑습니다 고마워요"),
     ]
-    W, pad = 1500, 40
-    H = pad + 50 + sum(36 + (r[1].height + 16 if isinstance(r[1], Image.Image) else 96) for r in rows) + pad
+    W, pad = 2000, 40
+    H = pad + 60 + sum(44 + (r[1].height + 16 if isinstance(r[1], Image.Image) else 128) for r in rows) + pad
     img = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(img)
     d.text((pad, pad), "실제 손글씨 사진 → 손글씨 공방 (칠판 사진, CC BY 2.0 USAG-Humphreys)", font=ui_b, fill=INK)
-    y = pad + 50
+    y = pad + 60
     for title, body in rows:
         if title:
             d.text((pad, y), title, font=ui, fill=MUTED)
-        y += 36
+        y += 44
         if isinstance(body, Image.Image):
             img.paste(body, (pad, y)); y += body.height + 16
         else:
-            d.text((pad, y), body, font=fm, fill=BLUE); y += 96
-    img.save(DOC / "whiteboard-compare.png")
+            d.text((pad, y), body, font=fm, fill=BLUE); y += 128
+    trim(img).save(DOC / "whiteboard-compare.png")
 
     # 3) 수치: 사진 속 음절(아…이) vs 폰트 음절 — 손글씨 공방 / 맑은 고딕
     data = json.loads((OUT / "whiteboard-syllables.json").read_text(encoding="utf-8"))
